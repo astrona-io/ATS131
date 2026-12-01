@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" width="760" height="300" role="img" aria-labelledby="title desc">
+  <title id="title">git rm compared with git rm --cached</title>
+  <desc id="desc">Both commands stage the removal of a file, so the next commit no longer tracks it. git rm also deletes the file from the working tree. git rm --cached keeps the file on disk as an untracked file, which a .gitignore rule can then hide.</desc>
+  <style>
+    .box { fill: #f4f5f7; stroke: #5b6472; stroke-width: 1.5; }
+    .ok { fill: #e3f5e8; stroke: #2f855a; stroke-width: 1.5; }
+    .ask { fill: #fff7e0; stroke: #b7791f; stroke-width: 1.5; }
+    .info { fill: #e6f0fb; stroke: #2b6cb0; stroke-width: 1.5; }
+    text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 14px; fill: #1f2933; }
+    .code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; }
+    .label { font-size: 13px; font-weight: 600; fill: #7b8494; }
+    .strong { font-weight: 600; }
+    .line { fill: none; stroke: #7b8494; stroke-width: 1.5; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path fill="#7b8494" d="M0 0 L10 5 L0 10 z"/></marker>
+  </defs>
+  <text class="strong" x="30" y="34">git rm notes.txt</text>
+  <rect class="box" x="30" y="50" width="320" height="150" rx="8"/>
+  <text x="50" y="82">Staging area:</text>
+  <text class="code" x="160" y="82">notes.txt removed</text>
+  <text x="50" y="110">Working tree:</text>
+  <text class="code" x="160" y="110">notes.txt deleted</text>
+  <text x="50" y="146">Next commit: file gone</text>
+  <text x="50" y="172">Use it when the file should go away.</text>
+  <text class="strong" x="410" y="34">git rm --cached local.env</text>
+  <rect class="ok" x="410" y="50" width="320" height="150" rx="8"/>
+  <text x="430" y="82">Staging area:</text>
+  <text class="code" x="540" y="82">local.env removed</text>
+  <text x="430" y="110">Working tree:</text>
+  <text class="code" x="540" y="110">local.env kept</text>
+  <text x="430" y="146">Next commit: file untracked</text>
+  <text x="430" y="172">Add it to .gitignore as well.</text>
+  <text class="label" x="30" y="240">Both only stage the removal. Nothing changes in the history until you commit.</text>
+  <text class="label" x="30" y="262">Older commits still hold the file: removing it now does not erase it from the past.</text>
+</svg>

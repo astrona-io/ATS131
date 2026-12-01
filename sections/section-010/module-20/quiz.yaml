@@ -1,0 +1,202 @@
+# Knowledge check for section 010, module 20. Contract: scripts/ci/question-bank.schema.json.
+# Keep question ids stable once published.
+schema_version: 1
+kind: question_bank
+id: ats131-010-02
+course_id: ATS131
+status: alpha
+provenance: Original practice material written for this course; not official exam questions.
+scope:
+  type: section
+  id: section-010
+  title: Stage And Commit Changes
+placement:
+  position: after
+  reading: sections/section-010/module-20/course-100-summary.md
+questions:
+- id: ats131-010-02-q01
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Name the three places of a change.
+  source_readings:
+  - sections/section-010/module-20/course-010-three-areas.md
+  prompt: Where does Git keep the next commit while you build it?
+  options:
+  - id: a
+    text: In the working tree.
+    explanation: The working tree is the folder you edit.
+  - id: b
+    text: In the staging area, also called the index.
+    explanation: Correct. `git add` puts changes there.
+  - id: c
+    text: In the remote `origin`.
+    explanation: A remote is another copy of the repository, not a place to build commits.
+  - id: d
+    text: In the last commit.
+    explanation: The last commit is already saved; the next one is built in the staging area.
+  correct_option: b
+  explanation: Changes move from the working tree into the staging area with `git add`, and `git commit`
+    saves the staging area in the repository.
+- id: ats131-010-02-q02
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Read git status --short.
+  source_readings:
+  - sections/section-010/module-20/course-010-three-areas.md
+  prompt: '`git status --short` prints ` M README.md`, with a space before the `M`. What does it mean?'
+  options:
+  - id: a
+    text: '`README.md` is staged.'
+    explanation: 'A staged change has its letter in the left column: `M `.'
+  - id: b
+    text: '`README.md` is modified in the working tree and not staged.'
+    explanation: Correct. The right column is the working tree.
+  - id: c
+    text: '`README.md` is new and untracked.'
+    explanation: Untracked files show as `??`.
+  - id: d
+    text: '`README.md` was deleted.'
+    explanation: A deletion shows as `D`.
+  correct_option: b
+  explanation: The left column is the staging area and the right column the working tree. ` M` is a change
+    that is not staged yet.
+- id: ats131-010-02-q03
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Stage one file with git add.
+  source_readings:
+  - sections/section-010/module-20/course-020-stage-changes.md
+  prompt: '`README.md` and `battery.md` both changed. You want only `README.md` in the next commit. Which
+    command stages it?'
+  options:
+  - id: a
+    text: '`git add .`'
+    explanation: That stages both files.
+  - id: b
+    text: '`git commit README.md`'
+    explanation: You stage with `git add`, not with `git commit`.
+  - id: c
+    text: '`git restore --staged README.md`'
+    explanation: That takes a file out of the staging area.
+  - id: d
+    text: '`git add README.md`'
+    explanation: Correct. Naming the file stages only that file.
+  correct_option: d
+  explanation: '`git add <file>` stages one file. `git add .` stages every change from the current folder
+    down.'
+- id: ats131-010-02-q04
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Unstage a file and keep the edits.
+  source_readings:
+  - sections/section-010/module-20/course-020-stage-changes.md
+  prompt: You staged `battery.md` by mistake. Which command takes it out of the staging area and keeps
+    your edits?
+  options:
+  - id: a
+    text: '`git restore --staged battery.md`'
+    explanation: Correct. The file goes back to unstaged or untracked, unchanged.
+  - id: b
+    text: '`git restore battery.md`'
+    explanation: Without `--staged`, `git restore` throws away edits in the working tree.
+  - id: c
+    text: '`git rm battery.md`'
+    explanation: That deletes the file.
+  - id: d
+    text: '`git commit -m "Undo"`'
+    explanation: That commits the staged file.
+  correct_option: a
+  explanation: '`git restore --staged <file>` undoes `git add` without touching the working tree.'
+- id: ats131-010-02-q05
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Make a commit with a message.
+  source_readings:
+  - sections/section-010/module-20/course-030-save-changes.md
+  prompt: Which command commits the staged changes with the message `Add the battery notes`?
+  options:
+  - id: a
+    text: '`git commit Add the battery notes`'
+    explanation: Without `-m` and quotes, Git reads the words as file names.
+  - id: b
+    text: '`git commit -m Add the battery notes`'
+    explanation: Without quotes, the message is only `Add`.
+  - id: c
+    text: '`git commit -m "Add the battery notes"`'
+    explanation: Correct. `-m` gives the message, and the quotes keep it together.
+  - id: d
+    text: '`git add -m "Add the battery notes"`'
+    explanation: '`git add` takes no message.'
+  correct_option: c
+  explanation: '`git commit -m "<message>"` saves the staging area as a new commit with that message.'
+- id: ats131-010-02-q06
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Predict what a commit includes.
+  source_readings:
+  - sections/section-010/module-20/course-030-save-changes.md
+  prompt: '`git status --short` prints `M  README.md` and ` M route.md`. You run `git commit -m "Add the
+    top speed"`. What does the commit hold?'
+  options:
+  - id: a
+    text: Both files.
+    explanation: '`route.md` is not staged, so it stays out.'
+  - id: b
+    text: Only the change to `README.md`.
+    explanation: Correct. Only staged changes go into a commit.
+  - id: c
+    text: Only the change to `route.md`.
+    explanation: The change to `route.md` is the one not staged.
+  - id: d
+    text: Nothing; Git asks you to stage `route.md` first.
+    explanation: Git commits what is staged and leaves the rest.
+  correct_option: b
+  explanation: '`git commit` saves the staging area only. Changes that are only in the working tree stay
+    there.'
+- id: ats131-010-02-q07
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Choose single-purpose commits.
+  source_readings:
+  - sections/section-010/module-20/course-030-save-changes.md
+  prompt: You fixed a typo in `README.md` and wrote a new file `battery.md`. Which history is easiest
+    to read and to undo later?
+  options:
+  - id: a
+    text: One commit `Update` with both files.
+    explanation: The message says nothing, and the two changes cannot be undone apart.
+  - id: b
+    text: One commit `Fix the typo and add the battery notes`.
+    explanation: The message is clear, but two changes are still tied together.
+  - id: c
+    text: 'Two commits: `Fix the typo in the README` and `Add the battery notes`.'
+    explanation: Correct. Each commit does one thing.
+  - id: d
+    text: No commit until the whole project is finished.
+    explanation: Saving often in small steps keeps the history useful.
+  correct_option: c
+  explanation: A good commit holds one change and has a short message that starts with a verb.
+- id: ats131-010-02-q08
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Stage part of a file with git add -p.
+  source_readings:
+  - sections/section-010/module-20/course-040-stage-part-of-a-file.md
+  prompt: '`route.md` holds two unrelated changes far apart in the file. You want them in two commits.
+    What do you run first?'
+  options:
+  - id: a
+    text: '`git add route.md`'
+    explanation: That stages both changes.
+  - id: b
+    text: '`git commit -p route.md`'
+    explanation: The command that asks about each hunk is `git add -p`.
+  - id: c
+    text: '`git add -p route.md`, then `y` for the first hunk and `n` for the second.'
+    explanation: Correct. Only the first hunk is staged.
+  - id: d
+    text: '`git restore --staged -p route.md`'
+    explanation: That unstages; nothing is staged yet.
+  correct_option: c
+  explanation: '`git add -p` asks about each hunk. After staging one, `git status --short` shows `MM`:
+    one change staged, one not.'

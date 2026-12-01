@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330" width="760" height="330" role="img" aria-labelledby="title desc">
+  <title id="title">Two ways to get a repository</title>
+  <desc id="desc">Left: git init turns a folder on your computer into a new, empty repository with a .git folder and no commits. Right: git clone copies an existing repository from another place, with all its files and its whole history, and remembers the source as the remote origin.</desc>
+  <style>
+    .box { fill: #f4f5f7; stroke: #5b6472; stroke-width: 1.5; }
+    .ok { fill: #e3f5e8; stroke: #2f855a; stroke-width: 1.5; }
+    .ask { fill: #fff7e0; stroke: #b7791f; stroke-width: 1.5; }
+    .info { fill: #e6f0fb; stroke: #2b6cb0; stroke-width: 1.5; }
+    text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 14px; fill: #1f2933; }
+    .code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; }
+    .label { font-size: 13px; font-weight: 600; fill: #7b8494; }
+    .strong { font-weight: 600; }
+    .line { fill: none; stroke: #7b8494; stroke-width: 1.5; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path fill="#7b8494" d="M0 0 L10 5 L0 10 z"/></marker>
+  </defs>
+  <text class="strong" x="30" y="34">git init: start a new history</text>
+  <rect class="box" x="30" y="55" width="300" height="70" rx="8"/>
+  <text class="code" x="50" y="85">shuttle/</text>
+  <text x="50" y="108">a plain folder, no history</text>
+  <path class="line" d="M180 128 L180 168" marker-end="url(#arrow)"/>
+  <text class="code" x="195" y="153">git init</text>
+  <rect class="ok" x="30" y="172" width="300" height="100" rx="8"/>
+  <text class="code" x="50" y="202">shuttle/</text>
+  <text class="code" x="70" y="226">.git/</text>
+  <text x="125" y="226">new, empty history</text>
+  <text x="50" y="252">no commits yet</text>
+  <text class="strong" x="410" y="34">git clone: copy a history</text>
+  <rect class="info" x="410" y="55" width="320" height="70" rx="8"/>
+  <text class="code" x="430" y="85">/srv/git/bridge.git</text>
+  <text x="430" y="108">an existing repository, 3 commits</text>
+  <path class="line" d="M570 128 L570 168" marker-end="url(#arrow)"/>
+  <text class="code" x="585" y="153">git clone</text>
+  <rect class="ok" x="410" y="172" width="320" height="100" rx="8"/>
+  <text class="code" x="430" y="202">bridge/</text>
+  <text class="code" x="450" y="226">.git/</text>
+  <text x="505" y="226">all 3 commits</text>
+  <text x="430" y="252">files checked out, remote origin</text>
+  <text class="label" x="30" y="310">Both end with a folder that has a .git folder inside. Only clone brings files and history with it.</text>
+</svg>

@@ -1,0 +1,202 @@
+# Knowledge check for section 010, module 10. Contract: scripts/ci/question-bank.schema.json.
+# Keep question ids stable once published.
+schema_version: 1
+kind: question_bank
+id: ats131-010-01
+course_id: ATS131
+status: alpha
+provenance: Original practice material written for this course; not official exam questions.
+scope:
+  type: section
+  id: section-010
+  title: Start A Repository
+placement:
+  position: after
+  reading: sections/section-010/module-10/course-100-summary.md
+questions:
+- id: ats131-010-01-q01
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Create a repository with git init.
+  source_readings:
+  - sections/section-010/module-10/course-010-start-a-new-repository.md
+  prompt: You are in a plain project folder. Which command turns it into a Git repository?
+  options:
+  - id: a
+    text: '`git clone .`'
+    explanation: '`git clone` copies an existing repository; it does not start one in the current folder.'
+  - id: b
+    text: '`git init`'
+    explanation: Correct. It creates the `.git` folder and starts an empty history.
+  - id: c
+    text: '`git status --init`'
+    explanation: '`git status` has no such option, and it only reports.'
+  - id: d
+    text: '`git commit -m "Start"`'
+    explanation: A commit needs a repository first; outside one Git answers `not a git repository`.
+  correct_option: b
+  explanation: '`git init` starts a new repository in the current folder by creating the hidden `.git`
+    folder.'
+- id: ats131-010-01-q02
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Recognise a folder that is not a repository.
+  source_readings:
+  - sections/section-010/module-10/course-010-start-a-new-repository.md
+  prompt: '`git status` prints `fatal: not a git repository (or any of the parent directories): .git`.
+    What does it mean?'
+  options:
+  - id: a
+    text: The repository has no commits yet.
+    explanation: A new repository answers `No commits yet`, not this error.
+  - id: b
+    text: Git is not installed.
+    explanation: Without Git, the shell answers `command not found`.
+  - id: c
+    text: Neither this folder nor any folder above it is a Git repository.
+    explanation: Correct. Git found no `.git` folder to work with.
+  - id: d
+    text: The working tree is clean.
+    explanation: A clean repository answers `nothing to commit, working tree clean`.
+  correct_option: c
+  explanation: Git looks for a `.git` folder here and in every parent folder. When it finds none, it stops
+    with `not a git repository`.
+- id: ats131-010-01-q03
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Explain what git init does to existing files.
+  source_readings:
+  - sections/section-010/module-10/course-010-start-a-new-repository.md
+  prompt: You run `git init` in a folder that already holds `README.md`. What happens to the file?
+  options:
+  - id: a
+    text: Git commits it as the first commit.
+    explanation: '`git init` makes no commit.'
+  - id: b
+    text: Git stages it for the first commit.
+    explanation: Nothing is staged until you run `git add`.
+  - id: c
+    text: Git deletes it, because a new repository starts empty.
+    explanation: '`git init` never touches your files.'
+  - id: d
+    text: Nothing; it shows as an untracked file.
+    explanation: Correct. `git init` only creates `.git`.
+  correct_option: d
+  explanation: '`git init` adds only the `.git` folder. Existing files stay as they are and show as untracked
+    until you add them.'
+- id: ats131-010-01-q04
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Explain what the .git folder holds.
+  source_readings:
+  - sections/section-010/module-10/course-010-start-a-new-repository.md
+  prompt: What happens when you delete the `.git` folder of a project with ten commits?
+  options:
+  - id: a
+    text: The folder becomes a plain folder again, and all ten commits are lost.
+    explanation: Correct. `.git` is the repository; the files in the working tree stay.
+  - id: b
+    text: Only the newest commit is lost.
+    explanation: Every commit lives in `.git`, so all are lost.
+  - id: c
+    text: The files in the working tree are deleted too.
+    explanation: The working tree files stay; only the history goes.
+  - id: d
+    text: Nothing, because Git recreates `.git` on the next command.
+    explanation: Git does not recreate a deleted repository.
+  correct_option: a
+  explanation: The `.git` folder holds the whole history. Deleting it turns the project back into a plain
+    folder with no commits.
+- id: ats131-010-01-q05
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Copy a repository with git clone.
+  source_readings:
+  - sections/section-010/module-10/course-020-copy-a-repository.md
+  prompt: You run `git clone /srv/git/bridge.git` in your home folder. Where does the copy go?
+  options:
+  - id: a
+    text: Into the current folder, mixed with its files.
+    explanation: Git creates a new folder for the clone.
+  - id: b
+    text: Into a new folder named `bridge`.
+    explanation: Correct. Git uses the repository name without the `.git` ending.
+  - id: c
+    text: Into a new folder named `bridge.git`.
+    explanation: Git drops the `.git` ending for the folder name.
+  - id: d
+    text: Into `/srv/git/bridge`.
+    explanation: A clone goes where you run the command, not next to the source.
+  correct_option: b
+  explanation: Without a second argument, `git clone` makes a folder named after the repository, without
+    `.git`.
+- id: ats131-010-01-q06
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Describe what a clone contains.
+  source_readings:
+  - sections/section-010/module-10/course-020-copy-a-repository.md
+  prompt: Which statement about a fresh clone is true?
+  options:
+  - id: a
+    text: It holds only the newest commit; older commits stay on the source.
+    explanation: A clone copies the whole history.
+  - id: b
+    text: It is a link that stops working when the source is offline.
+    explanation: A clone is a full, independent repository.
+  - id: c
+    text: It has no remote configured.
+    explanation: '`git clone` sets up the remote `origin`.'
+  - id: d
+    text: It holds every commit of the source and a remote named `origin` that points back to it.
+    explanation: Correct. `git log` and `git remote -v` show both.
+  correct_option: d
+  explanation: 'A clone is a full copy: all files, the whole history, and the remote `origin` with the
+    source address.'
+- id: ats131-010-01-q07
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Choose the folder name of a clone.
+  source_readings:
+  - sections/section-010/module-10/course-020-copy-a-repository.md
+  prompt: A folder `bridge` with your notes already exists in your home folder. You still want a clone
+    of `/srv/git/bridge.git` there. Which command works?
+  options:
+  - id: a
+    text: '`git clone /srv/git/bridge.git`'
+    explanation: 'Git refuses: `destination path ''bridge'' already exists and is not an empty directory`.'
+  - id: b
+    text: '`git clone bridge-copy /srv/git/bridge.git`'
+    explanation: The address comes first and the folder name second.
+  - id: c
+    text: '`git clone /srv/git/bridge.git bridge-copy`'
+    explanation: Correct. The second argument names a new folder.
+  - id: d
+    text: '`git init bridge && git clone /srv/git/bridge.git`'
+    explanation: '`bridge` still exists, so the clone still fails.'
+  correct_option: c
+  explanation: '`git clone <address> <folder>` clones into the folder you name. Git never clones into
+    a folder that has files.'
+- id: ats131-010-01-q08
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Recognise a harmless second git init.
+  source_readings:
+  - sections/section-010/module-10/course-010-start-a-new-repository.md
+  prompt: You run `git init` in a folder that is already a repository with commits. What happens?
+  options:
+  - id: a
+    text: Git deletes the history and starts a new, empty one.
+    explanation: Git keeps everything.
+  - id: b
+    text: Git prints `Reinitialized existing Git repository` and keeps every commit.
+    explanation: Correct. A second `git init` is harmless.
+  - id: c
+    text: Git stops with a fatal error.
+    explanation: Git does not treat this as an error.
+  - id: d
+    text: Git creates a second `.git` folder inside the first.
+    explanation: There is only one `.git` folder.
+  correct_option: b
+  explanation: Running `git init` again in an existing repository only reinitialises it; the history and
+    files stay.

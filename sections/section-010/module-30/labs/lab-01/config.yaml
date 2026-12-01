@@ -1,0 +1,62 @@
+apiVersion: astrona.io/v1
+metadata:
+  name: ats-131-lab-010-03-01
+  docs:
+    prerequisites: docs/prerequisites.md
+    examQuestion: question.md
+    caseStudy: docs/case-study.md
+    guide: solution.md
+runtime:
+  # One Ubuntu 24.04 VM with git 2.43. The image reference below is the
+  # only place to change when the course moves to another base image.
+  type: qemu
+  qemu:
+  - image:
+      type: oci
+      source: ghcr.io/astrona-io/ubuntu-qcow2-image:24.04-cks
+    cpus: 2
+    memoryMB: 2048
+    diskSizeGB: 25
+    display: false
+bootstrap:
+  init:
+  - name: seed-private-environment
+    type: file
+    source: vm/install.sh
+teardown:
+  keepCluster: false
+testing:
+  init:
+  - name: verify-start
+    description: Verify the starting state and reject the unfinished lab
+    type: file
+    source: vm/verify-start.sh
+  - name: reference-result
+    type: file
+    source: vm/apply-solution.sh
+  - name: wait-solved
+    description: Wait until the reference solution settles and every outcome passes
+    type: file
+    source: vm/wait-solved.sh
+validation:
+  scripts:
+  - name: checklist-staged
+    description: "The whole change to checklist.md is staged, and no commit was made"
+    type: file
+    source: vm/validate-checklist-staged.sh
+    points: 1
+  - name: mission-unstaged
+    description: "The change to mission.md is still in the working tree and not staged"
+    type: file
+    source: vm/validate-mission-unstaged.sh
+    points: 1
+  - name: staged-diff
+    description: "staged.diff holds the current output of git diff --staged"
+    type: file
+    source: vm/validate-staged-diff.sh
+    points: 1
+  - name: unstaged-diff
+    description: "unstaged.diff holds the current output of git diff"
+    type: file
+    source: vm/validate-unstaged-diff.sh
+    points: 1

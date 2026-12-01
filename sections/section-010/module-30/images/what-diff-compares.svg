@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 280" width="760" height="280" role="img" aria-labelledby="title desc">
+  <title id="title">What git diff and git diff --staged compare</title>
+  <desc id="desc">Three boxes: working tree, staging area and the last commit. git diff compares the staging area with the working tree and shows changes not staged yet. git diff --staged compares the last commit with the staging area and shows what the next commit will hold.</desc>
+  <style>
+    .box { fill: #f4f5f7; stroke: #5b6472; stroke-width: 1.5; }
+    .ok { fill: #e3f5e8; stroke: #2f855a; stroke-width: 1.5; }
+    .ask { fill: #fff7e0; stroke: #b7791f; stroke-width: 1.5; }
+    .info { fill: #e6f0fb; stroke: #2b6cb0; stroke-width: 1.5; }
+    text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 14px; fill: #1f2933; }
+    .code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; }
+    .label { font-size: 13px; font-weight: 600; fill: #7b8494; }
+    .strong { font-weight: 600; }
+    .line { fill: none; stroke: #7b8494; stroke-width: 1.5; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path fill="#7b8494" d="M0 0 L10 5 L0 10 z"/></marker>
+  </defs>
+  <rect class="ask" x="20" y="90" width="200" height="80" rx="8"/>
+  <text class="strong" x="40" y="125">Working tree</text>
+  <text x="40" y="150">your edits</text>
+  <rect class="info" x="280" y="90" width="200" height="80" rx="8"/>
+  <text class="strong" x="300" y="125">Staging area</text>
+  <text x="300" y="150">the next commit</text>
+  <rect class="ok" x="540" y="90" width="200" height="80" rx="8"/>
+  <text class="strong" x="560" y="125">Last commit</text>
+  <text class="code" x="560" y="150">HEAD</text>
+  <path class="line" d="M120 86 L120 50 L380 50 L380 86" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <text class="code" x="210" y="40">git diff</text>
+  <path class="line" d="M380 174 L380 214 L640 214 L640 174" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <text class="code" x="390" y="236">git diff --staged</text>
+  <text class="label" x="290" y="40">changes not staged yet</text>
+  <text class="label" x="545" y="236">what you will commit</text>
+  <text class="label" x="20" y="268">Untracked files appear in neither diff. git status lists them.</text>
+</svg>

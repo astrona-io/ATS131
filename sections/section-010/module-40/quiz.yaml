@@ -1,0 +1,200 @@
+# Knowledge check for section 010, module 40. Contract: scripts/ci/question-bank.schema.json.
+# Keep question ids stable once published.
+schema_version: 1
+kind: question_bank
+id: ats131-010-04
+course_id: ATS131
+status: alpha
+provenance: Original practice material written for this course; not official exam questions.
+scope:
+  type: section
+  id: section-010
+  title: Ignore, Remove And Move Files
+placement:
+  position: after
+  reading: sections/section-010/module-40/course-100-summary.md
+questions:
+- id: ats131-010-04-q01
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Ignore a build folder.
+  source_readings:
+  - sections/section-010/module-40/course-010-gitignore.md
+  prompt: Which line in `.gitignore` ignores the folder `build` and everything in it?
+  options:
+  - id: a
+    text: '`build/`'
+    explanation: Correct. The slash at the end matches a folder.
+  - id: b
+    text: '`*.build`'
+    explanation: That matches file names ending in `.build`.
+  - id: c
+    text: '`#build`'
+    explanation: A line that starts with `#` is a comment.
+  - id: d
+    text: '`!build`'
+    explanation: A leading `!` un-ignores a path; it does not ignore it.
+  correct_option: a
+  explanation: '`build/` matches the folder `build` and all files below it.'
+- id: ats131-010-04-q02
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Ignore files by name ending.
+  source_readings:
+  - sections/section-010/module-40/course-010-gitignore.md
+  prompt: Which pattern ignores `run.log` and also `crash.log` that a later run will write?
+  options:
+  - id: a
+    text: '`run.log`'
+    explanation: That matches only one file name.
+  - id: b
+    text: '`*.log`'
+    explanation: Correct. `*` stands for any text.
+  - id: c
+    text: '`log/`'
+    explanation: That matches a folder named `log`.
+  - id: d
+    text: '`.log`'
+    explanation: That matches only a file named exactly `.log`.
+  correct_option: b
+  explanation: '`*.log` matches every file whose name ends in `.log`, in any folder.'
+- id: ats131-010-04-q03
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Find out why a file is ignored.
+  source_readings:
+  - sections/section-010/module-40/course-010-gitignore.md
+  prompt: Which command names the file, line and pattern that ignore `build/engine.bin`?
+  options:
+  - id: a
+    text: '`git status --ignored`'
+    explanation: That lists ignored files but not the pattern.
+  - id: b
+    text: '`git diff build/engine.bin`'
+    explanation: '`git diff` does not show untracked or ignored files.'
+  - id: c
+    text: '`git check-ignore -v build/engine.bin`'
+    explanation: "Correct. It prints `.gitignore:1:build/\tbuild/engine.bin`."
+  - id: d
+    text: '`git ls-files build/engine.bin`'
+    explanation: That lists tracked files.
+  correct_option: c
+  explanation: '`git check-ignore -v <path>` explains which pattern ignores a path, and prints nothing
+    for a path that is not ignored.'
+- id: ats131-010-04-q04
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Explain why .gitignore has no effect on tracked files.
+  source_readings:
+  - sections/section-010/module-40/course-010-gitignore.md
+  prompt: '`local.env` was committed. You add `local.env` to `.gitignore`, then change the file. What
+    does `git status --short` show for it?'
+  options:
+  - id: a
+    text: '` M local.env`, because `.gitignore` does not affect files Git already tracks.'
+    explanation: Correct. Stop tracking it with `git rm --cached` first.
+  - id: b
+    text: Nothing, because the file is now ignored.
+    explanation: Patterns apply only to untracked files.
+  - id: c
+    text: '`!! local.env`'
+    explanation: Tracked files never show as ignored.
+  - id: d
+    text: '`D  local.env`'
+    explanation: Nothing is removed until you run `git rm`.
+  correct_option: a
+  explanation: A `.gitignore` pattern applies only to untracked files. A tracked file stays tracked until
+    you remove it from the staging area.
+- id: ats131-010-04-q05
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Stop tracking a file and keep it on disk.
+  source_readings:
+  - sections/section-010/module-40/course-020-git-rm.md
+  prompt: You want Git to stop tracking `local.env` but keep the file on your disk. Which command does
+    that?
+  options:
+  - id: a
+    text: '`git rm local.env`'
+    explanation: That also deletes the file from disk.
+  - id: b
+    text: '`rm local.env`'
+    explanation: That deletes the file and stages nothing.
+  - id: c
+    text: '`git restore --staged local.env`'
+    explanation: That unstages changes; the file stays tracked.
+  - id: d
+    text: '`git rm --cached local.env`'
+    explanation: Correct. It stages the removal and leaves the file on disk.
+  correct_option: d
+  explanation: '`git rm --cached` removes a file from the staging area only. Add it to `.gitignore` and
+    commit.'
+- id: ats131-010-04-q06
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Recover a file before the commit.
+  source_readings:
+  - sections/section-010/module-40/course-020-git-rm.md
+  prompt: You ran `git rm notes.txt` and have not committed. How do you get the file back?
+  options:
+  - id: a
+    text: '`git add notes.txt`'
+    explanation: The file is gone from disk, so there is nothing to add.
+  - id: b
+    text: '`git restore --staged notes.txt`, then `git restore notes.txt`.'
+    explanation: Correct. The first unstages the removal, the second restores the file.
+  - id: c
+    text: '`git mv notes.txt notes.txt`'
+    explanation: '`git mv` renames; it does not restore.'
+  - id: d
+    text: It cannot be recovered.
+    explanation: The last commit still holds the file.
+  correct_option: b
+  explanation: 'Undo `git rm` in reverse order: unstage the removal, then restore the file from the last
+    commit.'
+- id: ats131-010-04-q07
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Rename a tracked file.
+  source_readings:
+  - sections/section-010/module-40/course-030-git-mv.md
+  prompt: Which command renames `notes.txt` to `ideas.txt` and stages the rename in one step?
+  options:
+  - id: a
+    text: '`mv notes.txt ideas.txt`'
+    explanation: The shell rename stages nothing.
+  - id: b
+    text: '`git rm notes.txt ideas.txt`'
+    explanation: That removes files.
+  - id: c
+    text: '`git mv notes.txt ideas.txt`'
+    explanation: Correct. `git status --short` then shows `R  notes.txt -> ideas.txt`.
+  - id: d
+    text: '`git add notes.txt ideas.txt`'
+    explanation: Before a rename, `ideas.txt` does not exist.
+  correct_option: c
+  explanation: '`git mv <old> <new>` renames the file and stages both halves of the rename.'
+- id: ats131-010-04-q08
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Stage a plain rename.
+  source_readings:
+  - sections/section-010/module-40/course-030-git-mv.md
+  prompt: You renamed a file with plain `mv`. `git status --short` shows ` D ideas.txt` and `?? idea2.txt`.
+    What makes Git record a rename?
+  options:
+  - id: a
+    text: Nothing; Git cannot detect a rename made outside Git.
+    explanation: Git detects it once both halves are staged.
+  - id: b
+    text: Staging only `idea2.txt`.
+    explanation: The old file stays tracked, so the commit adds a copy.
+  - id: c
+    text: Staging both halves, for example with `git add .`.
+    explanation: Correct. Git then shows `R  ideas.txt -> idea2.txt`.
+  - id: d
+    text: Running `git mv` afterwards.
+    explanation: The source no longer exists, so `git mv` fails.
+  correct_option: c
+  explanation: Git sees a rename as a removed file and an added file with the same content. Stage both,
+    and it reports a rename.

@@ -1,0 +1,229 @@
+# Course manifest for ATS131 - Git Fundamentals: Your First Repository (ATP025).
+#
+# One entry per section under `modules:`. A section lists, in order: its
+# introduction, then for each module its landing page (course-000.md), its
+# parts, and right after the part a lab tests, the lab's question.md, the
+# `type: lab` entry and the lab's solution.md. The module's summary and its
+# knowledge check come last. The final domain quiz closes the course.
+# Playgrounds are not listed: the playground marker on the landing page shows
+# them. The track has no certification exam, so there is no certification
+# block. Lab `resources` link only to the official Git documentation.
+#
+# Every `path:` is relative to this file.
+training:
+  id: ATS131
+  title: 'Git Fundamentals: Your First Repository'
+  maturity: alpha
+  description: 'Beginner reading, labs and knowledge checks for Your First Repository, the
+    second domain of Git Fundamentals: how to create and clone a repository, stage and commit
+    changes, read diffs, and ignore, remove and rename files.'
+modules:
+- id: module-intro
+  title: Introduction
+  description: Who the course is for, how to set up your machine and how the course is made.
+  content:
+  - type: reading
+    title: Introduction
+    path: sections/intro/00-introduction.md
+  - type: reading
+    title: Welcome To The Course
+    path: sections/intro/10-welcome.md
+  - type: reading
+    title: Get Your Machine Ready
+    path: sections/intro/20-get-your-machine-ready.md
+  - type: reading
+    title: How This Course Is Made
+    path: sections/intro/30-how-this-course-is-made.md
+- id: module-010
+  title: Your First Repository
+  description: How to create and clone a repository, stage and commit changes, read diffs,
+    and ignore, remove and rename files.
+  status: alpha
+  content:
+  - type: reading
+    title: Your First Repository
+    path: sections/section-010/00-introduction.md
+  - type: reading
+    title: 'Start A Repository: init And clone'
+    path: sections/section-010/module-10/course-000.md
+  - type: reading
+    title: Start A New Repository With git init
+    path: sections/section-010/module-10/course-010-start-a-new-repository.md
+  - type: reading
+    title: Copy A Repository With git clone
+    path: sections/section-010/module-10/course-020-copy-a-repository.md
+  - type: reading
+    title: Start One Repository And Clone Another — Task
+    path: sections/section-010/module-10/labs/lab-01/question.md
+  - type: lab
+    title: Start One Repository And Clone Another
+    path: sections/section-010/module-10/labs/lab-01
+    difficulty: beginner
+    estimated_duration: 10m
+    topic: git-init-clone
+    task_kind: build
+    learning_goals:
+    - Turn a folder into a Git repository with git init and clone an existing repository with
+      git clone.
+    tags:
+    - git
+    - git-init
+    - git-clone
+    resources:
+    - name: git init
+      url: https://git-scm.com/docs/git-init
+    - name: git clone
+      url: https://git-scm.com/docs/git-clone
+  - type: reading
+    title: Start One Repository And Clone Another — Solution
+    path: sections/section-010/module-10/labs/lab-01/solution.md
+  - type: reading
+    title: Summary
+    path: sections/section-010/module-10/course-100-summary.md
+  - type: quiz
+    title: 'Knowledge Check: Start A Repository: init And clone'
+    path: sections/section-010/module-10/quiz.yaml
+    question_count: 8
+    pass_score: 70
+  - type: reading
+    title: Stage And Commit Changes
+    path: sections/section-010/module-20/course-000.md
+  - type: reading
+    title: Working Tree, Staging Area And Repository
+    path: sections/section-010/module-20/course-010-three-areas.md
+  - type: reading
+    title: Stage Changes With git add
+    path: sections/section-010/module-20/course-020-stage-changes.md
+  - type: reading
+    title: Save Changes With git commit
+    path: sections/section-010/module-20/course-030-save-changes.md
+  - type: reading
+    title: Save Three Changes As Three Commits — Task
+    path: sections/section-010/module-20/labs/lab-01/question.md
+  - type: lab
+    title: Save Three Changes As Three Commits
+    path: sections/section-010/module-20/labs/lab-01
+    difficulty: beginner
+    estimated_duration: 10m
+    topic: git-add-commit
+    task_kind: build
+    learning_goals:
+    - Stage one file at a time and save three unrelated changes as three single-purpose commits.
+    tags:
+    - git
+    - git-add
+    - git-commit
+    resources:
+    - name: git add
+      url: https://git-scm.com/docs/git-add
+    - name: git commit
+      url: https://git-scm.com/docs/git-commit
+    - name: git status
+      url: https://git-scm.com/docs/git-status
+  - type: reading
+    title: Save Three Changes As Three Commits — Solution
+    path: sections/section-010/module-20/labs/lab-01/solution.md
+  - type: reading
+    title: Stage Part Of A File With git add -p
+    path: sections/section-010/module-20/course-040-stage-part-of-a-file.md
+  - type: reading
+    title: Summary
+    path: sections/section-010/module-20/course-100-summary.md
+  - type: quiz
+    title: 'Knowledge Check: Stage And Commit Changes'
+    path: sections/section-010/module-20/quiz.yaml
+    question_count: 8
+    pass_score: 70
+  - type: reading
+    title: 'See What Changed: git diff'
+    path: sections/section-010/module-30/course-000.md
+  - type: reading
+    title: Read The Output Of git diff
+    path: sections/section-010/module-30/course-010-read-git-diff.md
+  - type: reading
+    title: Compare The Staging Area With git diff --staged
+    path: sections/section-010/module-30/course-020-diff-staged.md
+  - type: reading
+    title: Stage One Of Two Edited Files — Task
+    path: sections/section-010/module-30/labs/lab-01/question.md
+  - type: lab
+    title: Stage One Of Two Edited Files
+    path: sections/section-010/module-30/labs/lab-01
+    difficulty: beginner
+    estimated_duration: 10m
+    topic: git-diff
+    task_kind: build
+    learning_goals:
+    - Stage one of two edited files and save the staged and the unstaged diff.
+    tags:
+    - git
+    - git-diff
+    - git-add
+    resources:
+    - name: git diff
+      url: https://git-scm.com/docs/git-diff
+    - name: git add
+      url: https://git-scm.com/docs/git-add
+  - type: reading
+    title: Stage One Of Two Edited Files — Solution
+    path: sections/section-010/module-30/labs/lab-01/solution.md
+  - type: reading
+    title: Summary
+    path: sections/section-010/module-30/course-100-summary.md
+  - type: quiz
+    title: 'Knowledge Check: See What Changed: git diff'
+    path: sections/section-010/module-30/quiz.yaml
+    question_count: 8
+    pass_score: 70
+  - type: reading
+    title: Ignore, Remove And Move Files
+    path: sections/section-010/module-40/course-000.md
+  - type: reading
+    title: Ignore Files With .gitignore
+    path: sections/section-010/module-40/course-010-gitignore.md
+  - type: reading
+    title: Remove Files With git rm And git rm --cached
+    path: sections/section-010/module-40/course-020-git-rm.md
+  - type: reading
+    title: Rename Files With git mv
+    path: sections/section-010/module-40/course-030-git-mv.md
+  - type: reading
+    title: Ignore A Build Folder And Untrack A File — Task
+    path: sections/section-010/module-40/labs/lab-01/question.md
+  - type: lab
+    title: Ignore A Build Folder And Untrack A File
+    path: sections/section-010/module-40/labs/lab-01
+    difficulty: intermediate
+    estimated_duration: 15m
+    topic: gitignore
+    task_kind: build
+    learning_goals:
+    - Ignore a build folder and log files with .gitignore and stop tracking a committed file
+      without deleting it.
+    tags:
+    - git
+    - gitignore
+    - git-rm
+    resources:
+    - name: gitignore
+      url: https://git-scm.com/docs/gitignore
+    - name: git rm
+      url: https://git-scm.com/docs/git-rm
+    - name: git mv
+      url: https://git-scm.com/docs/git-mv
+  - type: reading
+    title: Ignore A Build Folder And Untrack A File — Solution
+    path: sections/section-010/module-40/labs/lab-01/solution.md
+  - type: reading
+    title: Summary
+    path: sections/section-010/module-40/course-100-summary.md
+  - type: quiz
+    title: 'Knowledge Check: Ignore, Remove And Move Files'
+    path: sections/section-010/module-40/quiz.yaml
+    question_count: 8
+    pass_score: 70
+  - type: quiz
+    title: Final Domain Quiz
+    path: sections/final-domain-quiz.yaml
+    question_count: 25
+    pass_score: 70
