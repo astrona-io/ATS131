@@ -152,7 +152,7 @@ modules:
     difficulty: beginner
     estimated_duration: 10m
     topic: git-diff
-    task_kind: investigate
+    task_kind: build
     learning_goals:
     - Stage one of two edited files and save the staged and the unstaged diff.
     tags:
