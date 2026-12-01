@@ -1,0 +1,577 @@
+# Final domain quiz. Contract: scripts/ci/question-bank.schema.json.
+# Keep question ids stable once published.
+schema_version: 1
+kind: question_bank
+id: ats131-final
+course_id: ATS131
+status: alpha
+provenance: Original practice material written for this course; not official exam questions.
+scope:
+  type: domain
+  id: final
+  title: Final Domain Quiz
+questions:
+- id: ats131-final-q01
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Choose between git init and git clone.
+  source_readings:
+  - sections/section-010/module-10/course-010-start-a-new-repository.md
+  - sections/section-010/module-10/course-020-copy-a-repository.md
+  prompt: Your team already has a project repository on a server. How do you get your own working copy
+    with its history?
+  options:
+  - id: a
+    text: '`git init` in a new folder.'
+    explanation: That starts a new, empty history, not the team's.
+  - id: b
+    text: '`git clone` with the repository address.'
+    explanation: Correct. It copies the files, the whole history and the remote `origin`.
+  - id: c
+    text: '`git status` with the address.'
+    explanation: '`git status` only reports on a local repository.'
+  - id: d
+    text: '`git commit` with the address.'
+    explanation: A commit saves local changes; it copies nothing.
+  correct_option: b
+  explanation: '`git init` starts a new history; `git clone` copies an existing one.'
+- id: ats131-final-q02
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Find the hidden repository folder.
+  source_readings:
+  - sections/section-010/module-10/course-010-start-a-new-repository.md
+  prompt: After `git init`, plain `ls` shows no new files. Which command shows what `git init` created?
+  options:
+  - id: a
+    text: '`ls -l`'
+    explanation: '`-l` shows details, but still hides names that start with a dot.'
+  - id: b
+    text: '`ls -a`'
+    explanation: Correct. It lists hidden names such as `.git`.
+  - id: c
+    text: '`git log`'
+    explanation: 'In a new repository it fails: the branch has no commits yet.'
+  - id: d
+    text: '`git clone .`'
+    explanation: That would try to copy the repository.
+  correct_option: b
+  explanation: '`git init` creates the hidden `.git` folder. Names that start with a dot show only with
+    `ls -a`.'
+- id: ats131-final-q03
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Read the status of a new repository.
+  source_readings:
+  - sections/section-010/module-10/course-010-start-a-new-repository.md
+  prompt: What does `git status` print in a new, empty repository?
+  options:
+  - id: a
+    text: '`fatal: not a git repository`'
+    explanation: That is the answer in a plain folder.
+  - id: b
+    text: '`Your branch is up to date with ''origin/main''.`'
+    explanation: A new repository has no remote.
+  - id: c
+    text: '`On branch main`, `No commits yet` and `nothing to commit`.'
+    explanation: Correct. The repository exists but has no history.
+  - id: d
+    text: A list of every file in your home folder.
+    explanation: Only a repository in your home folder would list those.
+  correct_option: c
+  explanation: A new repository is on its first branch with no commits until you make one.
+- id: ats131-final-q04
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Undo git init.
+  source_readings:
+  - sections/section-010/module-10/course-010-start-a-new-repository.md
+  prompt: You ran `git init` in the wrong folder, and it has no commits yet. How do you undo it?
+  options:
+  - id: a
+    text: Delete the `.git` folder with `rm -rf .git`.
+    explanation: Correct. The folder becomes a plain folder and your files stay.
+  - id: b
+    text: Run `git init` again.
+    explanation: That only reinitialises the repository.
+  - id: c
+    text: Run `git restore .`.
+    explanation: That restores files; it does not remove the repository.
+  - id: d
+    text: Delete every file in the folder.
+    explanation: The files are not the repository; `.git` is.
+  correct_option: a
+  explanation: The `.git` folder is the repository. Deleting it undoes `git init` and keeps your files.
+- id: ats131-final-q05
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Recognise the remote of a clone.
+  source_readings:
+  - sections/section-010/module-10/course-020-copy-a-repository.md
+  prompt: In a fresh clone, `git remote -v` prints `origin /srv/git/bridge.git (fetch)`. What is `origin`?
+  options:
+  - id: a
+    text: The first commit of the project.
+    explanation: Commits are listed by `git log`, not `git remote`.
+  - id: b
+    text: The branch you are on.
+    explanation: The branch is `main`.
+  - id: c
+    text: The name `git clone` gives to the repository you cloned from.
+    explanation: Correct. It stores the source address.
+  - id: d
+    text: A backup copy that Git keeps inside `.git`.
+    explanation: '`origin` is an address of another repository.'
+  correct_option: c
+  explanation: A clone remembers its source as a remote named `origin`.
+- id: ats131-final-q06
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Read a clone error.
+  source_readings:
+  - sections/section-010/module-10/course-020-copy-a-repository.md
+  prompt: '`git clone /srv/git/missing.git` prints `fatal: repository ''/srv/git/missing.git'' does not
+    exist`. What did Git create?'
+  options:
+  - id: a
+    text: An empty folder `missing`.
+    explanation: Git checks the address before it creates a folder.
+  - id: b
+    text: A new empty repository `missing`.
+    explanation: '`git clone` never creates a new history.'
+  - id: c
+    text: Nothing.
+    explanation: Correct. The address is wrong, so Git stops at once.
+  - id: d
+    text: A folder `missing` with a broken `.git`.
+    explanation: Git leaves nothing behind.
+  correct_option: c
+  explanation: With a wrong address, `git clone` fails before it creates anything. Check the address and
+    try again.
+- id: ats131-final-q07
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Move a change into the staging area.
+  source_readings:
+  - sections/section-010/module-20/course-010-three-areas.md
+  prompt: Which command moves a change from the working tree into the staging area?
+  options:
+  - id: a
+    text: '`git commit`'
+    explanation: That saves the staging area as a commit.
+  - id: b
+    text: '`git add`'
+    explanation: Correct. It stages the change for the next commit.
+  - id: c
+    text: '`git status`'
+    explanation: That only reports.
+  - id: d
+    text: '`git restore --staged`'
+    explanation: That takes a change out of the staging area.
+  correct_option: b
+  explanation: '`git add` stages; `git commit` saves what is staged.'
+- id: ats131-final-q08
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Read untracked files in git status --short.
+  source_readings:
+  - sections/section-010/module-20/course-010-three-areas.md
+  prompt: What does `??` in `git status --short` mean?
+  options:
+  - id: a
+    text: The file has a merge conflict.
+    explanation: '`??` is not about conflicts.'
+  - id: b
+    text: The file is staged and modified again.
+    explanation: That is `MM`.
+  - id: c
+    text: 'The file is untracked: Git has never stored it.'
+    explanation: Correct. `git add` would start tracking it.
+  - id: d
+    text: The file is ignored.
+    explanation: Ignored files show as `!!` with `--ignored`.
+  correct_option: c
+  explanation: '`??` marks an untracked file in the short status.'
+- id: ats131-final-q09
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Read a staged new file.
+  source_readings:
+  - sections/section-010/module-20/course-020-stage-changes.md
+  prompt: After `git add battery.md`, `git status --short` shows `A  battery.md`. What does `A` mean?
+  options:
+  - id: a
+    text: A new file is staged.
+    explanation: Correct. The letter in the left column is the staging area.
+  - id: b
+    text: The file was approved.
+    explanation: Git has no approval step.
+  - id: c
+    text: The file is ignored.
+    explanation: Ignored files show as `!!`.
+  - id: d
+    text: The file is modified and not staged.
+    explanation: That is ` M`.
+  correct_option: a
+  explanation: '`A` in the left column is a new file in the staging area.'
+- id: ats131-final-q10
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Know the reach of git add dot.
+  source_readings:
+  - sections/section-010/module-20/course-020-stage-changes.md
+  prompt: Which changes does `git add .` stage?
+  options:
+  - id: a
+    text: Only modified tracked files.
+    explanation: It stages untracked files too.
+  - id: b
+    text: Only the file named `.`.
+    explanation: '`.` means the current folder.'
+  - id: c
+    text: Every change in the current folder and all folders below it, tracked and untracked.
+    explanation: Correct. Ignored files are skipped.
+  - id: d
+    text: Every change in the whole repository, wherever you run it.
+    explanation: It works from the current folder down.
+  correct_option: c
+  explanation: '`git add .` stages everything under the current folder. Check `git status` before and
+    after.'
+- id: ats131-final-q11
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Read the output of a commit.
+  source_readings:
+  - sections/section-010/module-20/course-030-save-changes.md
+  prompt: '`git commit` prints `[main 57bf5b3] Add the battery notes`. What is `57bf5b3`?'
+  options:
+  - id: a
+    text: The number of lines that changed.
+    explanation: The second line of the output counts changes.
+  - id: b
+    text: The short ID of the new commit.
+    explanation: Correct. Your ID differs, because it depends on the time.
+  - id: c
+    text: The version of Git.
+    explanation: '`git --version` shows that.'
+  - id: d
+    text: The ID of the remote.
+    explanation: Remotes have names, not IDs.
+  correct_option: b
+  explanation: The first line shows the branch, the short commit ID and the message.
+- id: ats131-final-q12
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Understand nothing to commit.
+  source_readings:
+  - sections/section-010/module-20/course-030-save-changes.md
+  prompt: '`git commit -m "Update"` prints `nothing to commit, working tree clean`. What happened?'
+  options:
+  - id: a
+    text: Git made an empty commit.
+    explanation: Git made no commit.
+  - id: b
+    text: Git made no commit, because nothing is staged and nothing changed.
+    explanation: Correct. Stage a change first.
+  - id: c
+    text: Git committed every file again.
+    explanation: A commit only saves staged changes.
+  - id: d
+    text: The message was too short.
+    explanation: Git accepts short messages.
+  correct_option: b
+  explanation: With nothing staged, `git commit` makes no commit and says why.
+- id: ats131-final-q13
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Explain git add timing.
+  source_readings:
+  - sections/section-010/module-20/course-020-stage-changes.md
+  prompt: You run `git add README.md`, then edit `README.md` again, then commit. What does the commit
+    hold?
+  options:
+  - id: a
+    text: Both edits.
+    explanation: The second edit was made after staging.
+  - id: b
+    text: Only the first edit, as staged.
+    explanation: Correct. `git add` stages the file as it was at that moment.
+  - id: c
+    text: Only the second edit.
+    explanation: The second edit is not staged.
+  - id: d
+    text: Nothing, because the file changed after staging.
+    explanation: Git commits the staged version.
+  correct_option: b
+  explanation: '`git add` copies the file as it is now. Add it again after a new edit.'
+- id: ats131-final-q14
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Use git add -p answers.
+  source_readings:
+  - sections/section-010/module-20/course-040-stage-part-of-a-file.md
+  prompt: '`git add -p` asks `Stage this hunk [y,n,q,a,d,...]?`. You want to skip this hunk and still
+    be asked about the next. Which key do you press?'
+  options:
+  - id: a
+    text: '`y`'
+    explanation: That stages this hunk.
+  - id: b
+    text: '`q`'
+    explanation: That quits and skips all later hunks too.
+  - id: c
+    text: '`a`'
+    explanation: That stages this hunk and every later one.
+  - id: d
+    text: '`n`'
+    explanation: Correct. It leaves this hunk unstaged and moves on.
+  correct_option: d
+  explanation: '`y` stages a hunk, `n` skips it, `q` quits, `a` stages the rest and `d` skips the rest
+    of the file.'
+- id: ats131-final-q15
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Read a removed line in a diff.
+  source_readings:
+  - sections/section-010/module-30/course-010-read-git-diff.md
+  prompt: A diff line reads `-Fly past Titan and take photos.`. What does it mean?
+  options:
+  - id: a
+    text: The line was removed, or replaced by a new version.
+    explanation: Correct. A replacement shows as a `+` line next to it.
+  - id: b
+    text: The line is unchanged.
+    explanation: Unchanged lines start with a space.
+  - id: c
+    text: The line is a comment.
+    explanation: The `-` is the diff marker.
+  - id: d
+    text: The line is staged.
+    explanation: The marker says removed, not staged.
+  correct_option: a
+  explanation: '`-` marks a line from the old version that is not in the new one.'
+- id: ats131-final-q16
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Get a short overview of changes.
+  source_readings:
+  - sections/section-010/module-30/course-010-read-git-diff.md
+  prompt: Which command lists each changed file with the count of changed lines, without the lines themselves?
+  options:
+  - id: a
+    text: '`git diff --short`'
+    explanation: '`git diff` has no `--short` option; `git status` has.'
+  - id: b
+    text: '`git diff --stat`'
+    explanation: Correct. It ends with a line such as `2 files changed, 3 insertions(+), 2 deletions(-)`.
+  - id: c
+    text: '`git status --stat`'
+    explanation: That is not how `git status` counts lines.
+  - id: d
+    text: '`git log --oneline`'
+    explanation: That lists commits.
+  correct_option: b
+  explanation: '`--stat` gives one line per file plus a total.'
+- id: ats131-final-q17
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Compare the staging area with the last commit.
+  source_readings:
+  - sections/section-010/module-30/course-020-diff-staged.md
+  prompt: Which pair of commands gives the same output?
+  options:
+  - id: a
+    text: '`git diff` and `git diff --staged`'
+    explanation: They compare different places.
+  - id: b
+    text: '`git diff --staged` and `git status`'
+    explanation: '`git status` lists files, not lines.'
+  - id: c
+    text: '`git diff --staged` and `git diff --cached`'
+    explanation: Correct. `--cached` is another name for `--staged`.
+  - id: d
+    text: '`git diff --cached` and `git diff --stat`'
+    explanation: '`--stat` summarises the unstaged diff.'
+  correct_option: c
+  explanation: '`--staged` and `--cached` both compare the staging area with the last commit.'
+- id: ats131-final-q18
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Check a commit before making it.
+  source_readings:
+  - sections/section-010/module-30/course-020-diff-staged.md
+  prompt: '`git diff --staged` shows a debug line you did not mean to commit, in `engine.py`. What do
+    you do before committing?'
+  options:
+  - id: a
+    text: Nothing; `git commit` skips debug lines.
+    explanation: Git commits exactly what is staged.
+  - id: b
+    text: Unstage the file with `git restore --staged engine.py`, remove the line, and stage it again.
+    explanation: Correct. Your edit stays in the working tree until you change it.
+  - id: c
+    text: Run `git diff` to delete the line.
+    explanation: '`git diff` only shows changes.'
+  - id: d
+    text: Run `git init` to reset the staging area.
+    explanation: '`git init` does not change the staging area.'
+  correct_option: b
+  explanation: Read `git diff --staged` before every commit, and fix what does not belong first.
+- id: ats131-final-q19
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Limit a diff to one file.
+  source_readings:
+  - sections/section-010/module-30/course-020-diff-staged.md
+  prompt: Two files have unstaged changes. Which command shows the diff of `checklist.md` only?
+  options:
+  - id: a
+    text: '`git diff --only checklist.md`'
+    explanation: There is no `--only` option.
+  - id: b
+    text: '`git diff checklist.md`'
+    explanation: Correct. A file name after `git diff` limits the output.
+  - id: c
+    text: '`git status checklist.md --diff`'
+    explanation: '`git status` does not show lines.'
+  - id: d
+    text: '`git add -p checklist.md`'
+    explanation: That stages hunks.
+  correct_option: b
+  explanation: '`git diff <file>` and `git diff --staged <file>` limit the diff to one file.'
+- id: ats131-final-q20
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Explain both diffs after staging one file.
+  source_readings:
+  - sections/section-010/module-30/course-020-diff-staged.md
+  prompt: '`checklist.md` and `mission.md` are both edited. You stage `checklist.md` only. What do the
+    two diffs show?'
+  options:
+  - id: a
+    text: Both show both files.
+    explanation: Each compares a different pair of places.
+  - id: b
+    text: '`git diff` shows `mission.md`, and `git diff --staged` shows `checklist.md`.'
+    explanation: Correct. Unstaged and staged changes are split.
+  - id: c
+    text: '`git diff` shows `checklist.md`, and `git diff --staged` shows `mission.md`.'
+    explanation: That is the other way round.
+  - id: d
+    text: Both are empty until you commit.
+    explanation: Diffs work before any commit of the changes.
+  correct_option: b
+  explanation: '`git diff` shows what is not staged; `git diff --staged` shows what is.'
+- id: ats131-final-q21
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Commit the ignore rules.
+  source_readings:
+  - sections/section-010/module-40/course-010-gitignore.md
+  prompt: Why do you commit the `.gitignore` file?
+  options:
+  - id: a
+    text: Git reads `.gitignore` only from commits.
+    explanation: Git reads it from the working tree too.
+  - id: b
+    text: So everyone who clones the project ignores the same files.
+    explanation: Correct. It is a normal project file.
+  - id: c
+    text: To delete the ignored files from disk.
+    explanation: Ignoring deletes nothing.
+  - id: d
+    text: To make the ignored files tracked.
+    explanation: Ignored files stay untracked.
+  correct_option: b
+  explanation: An uncommitted `.gitignore` works only on your computer. Commit it to share the rules.
+- id: ats131-final-q22
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: List ignored files.
+  source_readings:
+  - sections/section-010/module-40/course-010-gitignore.md
+  prompt: Which command shows ignored files, marked with `!!`?
+  options:
+  - id: a
+    text: '`git status --short`'
+    explanation: It hides ignored files.
+  - id: b
+    text: '`git check-ignore`'
+    explanation: That checks paths you name; it does not list them all.
+  - id: c
+    text: '`git status --short --ignored`'
+    explanation: Correct. Ignored paths show as `!!`.
+  - id: d
+    text: '`git ls-files`'
+    explanation: That lists tracked files.
+  correct_option: c
+  explanation: '`--ignored` adds ignored paths to the status.'
+- id: ats131-final-q23
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Handle an ignored file on git add.
+  source_readings:
+  - sections/section-010/module-40/course-010-gitignore.md
+  prompt: '`git add run.log` prints `The following paths are ignored by one of your .gitignore files`.
+    What happened?'
+  options:
+  - id: a
+    text: Nothing was staged, because a pattern ignores `run.log`.
+    explanation: Correct. `-f` would force it, but then the pattern is probably wrong.
+  - id: b
+    text: '`run.log` was staged with a warning.'
+    explanation: Git refuses; nothing is staged.
+  - id: c
+    text: '`run.log` was deleted.'
+    explanation: Git never deletes files on `git add`.
+  - id: d
+    text: '`.gitignore` was changed to un-ignore the file.'
+    explanation: Git never edits `.gitignore`.
+  correct_option: a
+  explanation: Git refuses to stage an ignored file unless you force it with `-f`.
+- id: ats131-final-q24
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Know what git rm --cached leaves in history.
+  source_readings:
+  - sections/section-010/module-40/course-020-git-rm.md
+  prompt: A password file was committed. You run `git rm --cached`, add it to `.gitignore` and commit.
+    Is the password safe now?
+  options:
+  - id: a
+    text: Yes, the file is gone from the repository.
+    explanation: Older commits still hold it.
+  - id: b
+    text: Yes, because it is ignored.
+    explanation: Ignoring does not change past commits.
+  - id: c
+    text: No. Older commits still hold the file, so the password must be changed.
+    explanation: Correct. Untracking does not rewrite history.
+  - id: d
+    text: No, because `git rm --cached` failed.
+    explanation: The command worked; it only affects future commits.
+  correct_option: c
+  explanation: '`git rm --cached` stops future commits from carrying a file. Every earlier commit still
+    holds it.'
+- id: ats131-final-q25
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Read a rename in a commit.
+  source_readings:
+  - sections/section-010/module-40/course-030-git-mv.md
+  prompt: A commit prints `rename notes.txt => ideas.txt (100%)`. What does `100%` mean?
+  options:
+  - id: a
+    text: The rename is fully staged.
+    explanation: The commit is already made.
+  - id: b
+    text: The content of the file is the same under both names.
+    explanation: Correct. A lower number means the file also changed.
+  - id: c
+    text: All files of the project were renamed.
+    explanation: The line is about one file.
+  - id: d
+    text: The commit is complete.
+    explanation: The number is about content similarity.
+  correct_option: b
+  explanation: Git detects a rename by comparing content. `100%` means the content did not change.
